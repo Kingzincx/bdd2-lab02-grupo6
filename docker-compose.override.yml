@@ -1,0 +1,18 @@
+# =====================================================================
+#  OVERRIDE LOCAL — NÃO versionado (ver .gitignore)
+# ---------------------------------------------------------------------
+#  Apenas para esta máquina: a porta 3306 do anfitrião já está ocupada
+#  por uma instalação local de MySQL (mysqld nativo). Aqui publicamos o
+#  nó Luanda numa porta livre (13306) só para acesso a partir do
+#  anfitrião (ex.: transacao.py com MYSQL_PORT_LUANDA=13306).
+#
+#  O docker-compose.yml COMMITADO mantém 3306:3306 (como no guião). A
+#  replicação, `docker exec`, seed-check e frag usam a rede interna do
+#  Docker (no-luanda:3306) e NÃO são afectados por este override.
+# =====================================================================
+services:
+  mysql-luanda:
+    # !override substitui a lista de portas em vez de a fundir (append),
+    # senão a 3306 do ficheiro base continuaria publicada e em conflito.
+    ports: !override
+      - "13306:3306"

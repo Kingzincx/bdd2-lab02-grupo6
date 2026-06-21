@@ -18,7 +18,7 @@ NODES   := no-luanda no-benguela no-huambo mongo-kwanza
 MYSQL_L := docker exec -i -e MYSQL_PWD=$(ROOT_PW) no-luanda mysql -uroot
 
 .PHONY: help up wait ps logs seed-check repl repl-status frag transacao \
-        migracao-clientes transferencia migracao down reset
+        migracao-clientes down reset
 
 help:
 	@echo "Alvos disponíveis:"
@@ -91,13 +91,6 @@ transacao:
 # ── Parte 2 — Problema 3, Cenário B (cenário do Grupo 6) ─────────────
 migracao-clientes:
 	$(PYTHON) scripts/migracao_clientes.py
-
-# ── Parte 2 — esboços (cenários de outros grupos) ────────────────────
-transferencia:
-	$(PYTHON) scripts/transferencia.py
-
-migracao:
-	$(PYTHON) scripts/migracao.py
 
 # ── Ciclo de vida ────────────────────────────────────────────────────
 down:
