@@ -1,0 +1,5 @@
+### Verificação de conectividade do nó MongoDB (4º nó; migração é Parte 2, ainda por implementar)  (2026-06-20 19:35:14)
+
+ping -> {"ok":1}
+versão MongoDB -> 7.0.37
+bases -> ["admin","config","local"]

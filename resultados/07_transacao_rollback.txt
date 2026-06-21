@@ -1,0 +1,19 @@
+### Fase 4 — transacao.py — CENÁRIO DE ROLLBACK (FALHA_SIMULADA=1)  (2026-06-20 19:34:22)
+### Esperado: excepção após UPDATE em Benguela e antes do INSERT em Luanda;
+### ROLLBACK nos dois nós; stock volta a 163 (sem alteração); vendas sem alteração.
+
+===============================================================
+ FASE 4 — Transação distribuída (2PC simplificado)
+ Cenário: vender 10x produto 5 (stock em Benguela loja 6) p/ cliente 42 de Luanda
+ FALHA_SIMULADA = LIGADA (vai fazer ROLLBACK)
+===============================================================
+[19:34:25.124] [Benguela  ] Stock ANTES da transação            -> 163
+[19:34:25.127] [Luanda    ] Nº vendas ANTES                     -> 2004
+[19:34:25.143] [Benguela  ] UPDATE STOCK (-10)                  -> OK
+[19:34:25.192] [Benguela  ] ROLLBACK                            -> executado
+[19:34:25.198] [Luanda    ] ROLLBACK                            -> executado
+
+[X] ROLLBACK efectuado em ambos os nós. Motivo: Falha simulada antes do INSERT em Luanda (FALHA_SIMULADA=1)
+---------------------------------------------------------------
+[19:34:25.211] [Benguela  ] Stock APÓS                          -> 163  (antes=163)
+[19:34:25.211] [Luanda    ] Nº vendas APÓS                      -> 2004  (antes=2004)

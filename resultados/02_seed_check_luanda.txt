@@ -1,0 +1,34 @@
+### Fase 1 — SHOW TABLES + contagens no nó Luanda  (2026-06-20 19:28:46)
+### Esperado: VENDA=30000 | ITEM_VENDA=89932 | CLIENTE=5000 | PRODUTO=200 | LOJA=15 | STOCK=3000 | PROVINCIA=3
+
+--- SHOW TABLES ---
+Tables_in_mercadokwanza
+CLIENTE
+ITEM_VENDA
+LOJA
+PRODUTO
+PROVINCIA
+STOCK
+VENDA
+
+--- COUNT(*) por tabela ---
+tabela	total
+PROVINCIA	3
+LOJA	15
+PRODUTO	200
+STOCK	3000
+CLIENTE	5000
+VENDA	30000
+ITEM_VENDA	89932
+
+--- Amostra de dados acentuados (qualidade do encoding) ---
+id	descricao	categoria
+4	Camisa Social XL Ref.004	Vestuário
+5	Pá de Bico Médio Ref.005	Ferragens
+200	Cadeado Reforçado Ref.200	Ferragens
+categoria
+Alimentação
+Electrónica
+Ferragens
+Higiene
+Vestuário

@@ -1,0 +1,8 @@
+# Dependências Python do Lab #02 — MercadoKwanza (BDD Distribuídas)
+# Instalar com:  pip install -r requirements.txt
+
+# Conector MySQL usado nas transações distribuídas (Fase 4) e migração.
+mysql-connector-python>=8.3,<9
+
+# Cliente MongoDB usado na migração (Parte 2).
+pymongo>=4.6,<5

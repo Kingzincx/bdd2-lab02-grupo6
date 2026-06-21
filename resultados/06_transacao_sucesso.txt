@@ -1,0 +1,21 @@
+### Fase 4 — transacao.py — CENÁRIO DE SUCESSO  (2026-06-20 19:33:58)
+### (MYSQL_PORT_LUANDA=13306 por causa do override local; Benguela=3307)
+### Baseline stock(produto 5, loja 6 Benguela) = 163 -> após vender 10 deve ficar 153
+
+===============================================================
+ FASE 4 — Transação distribuída (2PC simplificado)
+ Cenário: vender 10x produto 5 (stock em Benguela loja 6) p/ cliente 42 de Luanda
+ FALHA_SIMULADA = desligada (sucesso)
+===============================================================
+[19:34:00.625] [Benguela  ] Stock ANTES da transação            -> 163
+[19:34:00.625] [Luanda    ] Nº vendas ANTES                     -> 2003
+[19:34:00.630] [Benguela  ] UPDATE STOCK (-10)                  -> OK
+[19:34:00.639] [Luanda    ] INSERT VENDA                        -> OK (id=30002)
+[19:34:00.642] [Luanda    ] INSERT ITEM_VENDA                   -> OK
+[19:34:00.669] [Benguela  ] COMMIT                              -> OK
+[19:34:00.715] [Luanda    ] COMMIT                              -> OK
+
+[OK] Transação concluída com SUCESSO em ambos os nós.
+---------------------------------------------------------------
+[19:34:00.729] [Benguela  ] Stock APÓS                          -> 153  (antes=163)
+[19:34:00.729] [Luanda    ] Nº vendas APÓS                      -> 2004  (antes=2003)

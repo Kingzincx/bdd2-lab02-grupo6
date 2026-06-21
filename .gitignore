@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Ambiente local
+.env
+venv/
+.venv/
+# Override local de portas (específico de uma máquina; não versionar)
+docker-compose.override.yml
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+*.swp
+.qa-render/
+
+# NOTA: a pasta resultados/ É versionada de propósito — guarda os
+# "carimbos" (logs/prints) capturados durante os testes, exigidos no
+# relatório. Não a ignorar.

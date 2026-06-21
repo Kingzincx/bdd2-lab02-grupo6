@@ -1,0 +1,13 @@
+### Fase 4A — Transação LOCAL num só nó (Luanda)  (2026-06-21 21:38:00)
+### Demonstra START TRANSACTION / ROLLBACK / COMMIT (guião pág. 16-17). Produto 1, Loja 1.
+
+quantidade_ANTES
+206
+linhas_afectadas
+1
+apos_UPDATE_nao_confirmado
+201
+apos_ROLLBACK
+206
+apos_COMMIT
+201

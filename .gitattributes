@@ -1,0 +1,11 @@
+# Garantir finais de linha LF nos ficheiros que correm em Linux/contentores.
+# Os scripts .sh PARTEM se forem gravados com CRLF (o shebang fica "bash\r").
+* text=auto eol=lf
+*.sh   text eol=lf
+*.py   text eol=lf
+*.sql  text eol=lf
+*.yml  text eol=lf
+Makefile text eol=lf
+# Binários (não aplicar normalização de texto/eol).
+*.docx binary
+*.pdf  binary

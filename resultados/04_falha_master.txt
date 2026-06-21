@@ -1,0 +1,29 @@
+### Fase 3B — Simulação de falha do Master (docker pause/unpause)  (2026-06-20 19:29:52)
+
+>> 1) Pausar o Master (simula falha de rede):
+no-luanda
+   no-luanda PAUSADO
+
+>> 2) LEITURA no slave Benguela (deve FUNCIONAR mesmo com o Master em baixo):
+produtos_no_slave_benguela
+203
+
+>> 3) Tentar aceder ao Master pausado (deve FALHAR/expirar — uso timeout 8s):
+Error response from daemon: Container no-luanda is paused, unpause the container before exec
+   exit_code=1 (124 = timeout/inacessível, como esperado)
+
+>> 4) Restaurar o Master:
+no-luanda
+   no-luanda RETOMADO
+
+>> 5) Após restaurar — inserir no Master e confirmar que volta a propagar:
+   COUNT de 'Produto Pós-Falha Teste' em cada nó:
+     no-luanda: 1
+     no-benguela: 1
+     no-huambo: 1
+
+>> 6) SHOW SLAVE STATUS (Benguela) após recuperação:
+             Slave_IO_Running: Yes
+            Slave_SQL_Running: Yes
+        Seconds_Behind_Master: 0
+                Last_IO_Error: 

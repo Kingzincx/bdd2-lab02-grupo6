@@ -1,0 +1,8 @@
+### docker compose ps  (2026-06-20 19:28:44)
+### 4 contentores Up/healthy. NOTA: no-luanda em 13306 (override local; compose committado usa 3306).
+
+NAME           IMAGE       COMMAND                  SERVICE          CREATED         STATUS                   PORTS
+mongo-kwanza   mongo:7.0   "docker-entrypoint.s…"   mongodb          3 minutes ago   Up 3 minutes (healthy)   0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp
+no-benguela    mysql:8.0   "docker-entrypoint.s…"   mysql-benguela   3 minutes ago   Up 3 minutes (healthy)   0.0.0.0:3307->3306/tcp, [::]:3307->3306/tcp
+no-huambo      mysql:8.0   "docker-entrypoint.s…"   mysql-huambo     3 minutes ago   Up 3 minutes (healthy)   0.0.0.0:3308->3306/tcp, [::]:3308->3306/tcp
+no-luanda      mysql:8.0   "docker-entrypoint.s…"   mysql-luanda     3 minutes ago   Up 3 minutes (healthy)   0.0.0.0:13306->3306/tcp, [::]:13306->3306/tcp

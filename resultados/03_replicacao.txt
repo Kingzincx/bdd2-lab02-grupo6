@@ -1,0 +1,75 @@
+===============================================================
+ FASE 3 — Configuração da Replicação MercadoKwanza
+===============================================================
+A aguardar que no-luanda termine o init e aceite ligações TCP... OK
+A aguardar que no-benguela termine o init e aceite ligações TCP... OK
+A aguardar que no-huambo termine o init e aceite ligações TCP... OK
+
+>> [Master/no-luanda] A criar utilizador de replicação 'repl'...
+   utilizador de replicação pronto.
+
+>> [Master/no-luanda] SHOW MASTER STATUS:
+   File     = mysql-bin.000003
+   Position = 1123
+
+>> [Slave/no-benguela] A (re)configurar replicação...
+   START SLAVE enviado.
+
+>> [Slave/no-huambo] A (re)configurar replicação...
+   START SLAVE enviado.
+
+===============================================================
+ SHOW SLAVE STATUS\G  —  no-benguela
+===============================================================
+                  Master_Host: no-luanda
+              Master_Log_File: mysql-bin.000003
+        Relay_Master_Log_File: mysql-bin.000003
+             Slave_IO_Running: Yes
+            Slave_SQL_Running: Yes
+        Seconds_Behind_Master: 0
+                Last_IO_Error: 
+               Last_SQL_Error: 
+   --> no-benguela: REPLICAÇÃO ACTIVA (IO=Yes, SQL=Yes)
+
+===============================================================
+ SHOW SLAVE STATUS\G  —  no-huambo
+===============================================================
+                  Master_Host: no-luanda
+              Master_Log_File: mysql-bin.000003
+        Relay_Master_Log_File: mysql-bin.000003
+             Slave_IO_Running: Yes
+            Slave_SQL_Running: Yes
+        Seconds_Behind_Master: 0
+                Last_IO_Error: 
+               Last_SQL_Error: 
+   --> no-huambo: REPLICAÇÃO ACTIVA (IO=Yes, SQL=Yes)
+
+===============================================================
+ TESTE DE PROPAGAÇÃO — 3 produtos do PDF (Fase 3)
+===============================================================
+>> [Master/no-luanda] A inserir os 3 produtos de teste...
+   inseridos (ou já existentes).
+>> A aguardar 3s pela propagação...
+   no-luanda: 3/3 produtos de teste presentes
+   no-benguela: 3/3 produtos de teste presentes
+   no-huambo: 3/3 produtos de teste presentes
+
+>> Amostra (ORDER BY id DESC LIMIT 5) em cada slave:
+   --- no-benguela ---
+id	descricao	categoria	preco
+203	Pilha AA Energizer x4	Electrónica	1200.00
+202	Arroz Precioso 5kg	Alimentação	3500.00
+201	Sabão Protex 200g	Higiene	850.00
+200	Cadeado Reforçado Ref.200	Ferragens	47607.27
+199	Casaco Ganga Slim Ref.199	Vestuário	19244.79
+   --- no-huambo ---
+id	descricao	categoria	preco
+203	Pilha AA Energizer x4	Electrónica	1200.00
+202	Arroz Precioso 5kg	Alimentação	3500.00
+201	Sabão Protex 200g	Higiene	850.00
+200	Cadeado Reforçado Ref.200	Ferragens	47607.27
+199	Casaco Ganga Slim Ref.199	Vestuário	19244.79
+
+===============================================================
+ REPLICAÇÃO CONFIGURADA COM SUCESSO.
+===============================================================

@@ -1,0 +1,132 @@
+# =====================================================================
+#  MercadoKwanza — Cluster de Banco de Dados Distribuído (Lab #02)
+#  Base de Dados II | ISPTEC | Grupo 6
+# ---------------------------------------------------------------------
+#  4 nós:
+#    - mysql-luanda   (MASTER)  -> porta anfitrião 3306  | container no-luanda
+#    - mysql-benguela (SLAVE 1) -> porta anfitrião 3307  | container no-benguela
+#    - mysql-huambo   (SLAVE 2) -> porta anfitrião 3308  | container no-huambo
+#    - mongodb        (NoSQL)   -> porta anfitrião 27017 | container mongo-kwanza
+#
+#  Nota: a chave "version:" foi propositadamente omitida — está obsoleta
+#  no Docker Compose v2 e gera um aviso. A funcionalidade é idêntica.
+# =====================================================================
+
+services:
+
+  # ── NÓ 1: LUANDA — Servidor Principal (Master) ──────────────────────
+  mysql-luanda:
+    image: mysql:8.0
+    container_name: no-luanda
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: kwanza2024
+      MYSQL_DATABASE: mercadokwanza
+    ports:
+      - "3306:3306"             # porta do anfitrião : porta do contentor
+    command: >
+      --server-id=1
+      --log-bin=mysql-bin
+      --binlog-format=ROW
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --skip-character-set-client-handshake
+    volumes:
+      # ARMADILHA DOS DADOS NA REPLICAÇÃO — ler com atenção:
+      # Montamos APENAS o ficheiro p1 (e não a pasta dados/ inteira) em
+      # /docker-entrypoint-initdb.d. Como o dataset é DETERMINÍSTICO, os
+      # três nós carregam dados iniciais byte-a-byte idênticos; a
+      # replicação (Fase 3) só precisa de transportar as escritas NOVAS,
+      # arrancando na posição actual do binlog do Master. Assim NÃO há
+      # erros de chave duplicada.
+      # Montar a pasta dados/ inteira correria também o p2 e estragaria
+      # tudo — por isso montamos só o ficheiro p1.
+      - ./dados/mercadokwanza_p1.sql:/docker-entrypoint-initdb.d/mercadokwanza.sql:ro
+      - mysql_luanda_data:/var/lib/mysql   # volume nomeado -> persistência
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pkwanza2024"]
+      interval: 15s
+      timeout: 10s
+      retries: 30
+      start_period: 90s
+
+  # ── NÓ 2: BENGUELA — Réplica 1 (Slave) ──────────────────────────────
+  mysql-benguela:
+    image: mysql:8.0
+    container_name: no-benguela
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: kwanza2024
+      MYSQL_DATABASE: mercadokwanza
+    ports:
+      - "3307:3306"
+    command: >
+      --server-id=2
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --skip-character-set-client-handshake
+    volumes:
+      # Mesmo ficheiro determinístico p1 -> dados iniciais idênticos ao Master.
+      - ./dados/mercadokwanza_p1.sql:/docker-entrypoint-initdb.d/mercadokwanza.sql:ro
+      - mysql_benguela_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pkwanza2024"]
+      interval: 15s
+      timeout: 10s
+      retries: 30
+      start_period: 90s
+
+  # ── NÓ 3: HUAMBO — Réplica 2 (Slave) ────────────────────────────────
+  mysql-huambo:
+    image: mysql:8.0
+    container_name: no-huambo
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: kwanza2024
+      MYSQL_DATABASE: mercadokwanza
+    ports:
+      - "3308:3306"
+    command: >
+      --server-id=3
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --skip-character-set-client-handshake
+    volumes:
+      # Mesmo ficheiro determinístico p1 -> dados iniciais idênticos ao Master.
+      - ./dados/mercadokwanza_p1.sql:/docker-entrypoint-initdb.d/mercadokwanza.sql:ro
+      - mysql_huambo_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pkwanza2024"]
+      interval: 15s
+      timeout: 10s
+      retries: 30
+      start_period: 90s
+
+  # ── NÓ 4: MONGODB — Sistema NoSQL (usado na Parte 2) ────────────────
+  mongodb:
+    image: mongo:7.0
+    container_name: mongo-kwanza
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: mercadokwanza
+    volumes:
+      - mongo_data:/data/db          # volume nomeado -> persistência
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 15s
+      timeout: 10s
+      retries: 15
+      start_period: 20s
+
+# =====================================================================
+#  Volumes nomeados — os dados persistem entre `docker compose down`/`up`.
+#  Para RE-SEMEAR do zero (recarregar o .sql), é preciso destruir os
+#  volumes:  `docker compose down -v`  (alvo `make reset`).
+# =====================================================================
+volumes:
+  mysql_luanda_data:
+  mysql_benguela_data:
+  mysql_huambo_data:
+  mongo_data:

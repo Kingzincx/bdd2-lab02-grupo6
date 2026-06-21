@@ -1,0 +1,33 @@
+### Fase 2 — Fragmentação (scripts/fragmentacao.sql aplicado no nó Luanda)  (2026-06-20 19:30:34)
+### Esperado: frag Luanda + Benguela + Huambo == 30000 (completude); reconstituição PRODUTO == 200
+
++-------------+-------+
+| provincia   | total |
++-------------+-------+
+| Luanda      | 10014 |
+| Benguela    | 10006 |
+| Huambo      |  9980 |
+| TOTAL GERAL | 30000 |
++-------------+-------+
++-----------------+-------------+---------------+
+| soma_fragmentos | total_geral | veredicto     |
++-----------------+-------------+---------------+
+|           30000 |       30000 | COMPLETUDE OK |
++-----------------+-------------+---------------+
++------------------------+--------+
+| fragmento              | linhas |
++------------------------+--------+
+| frag_produto_catalogo  |    204 |
+| frag_produto_comercial |    204 |
+| PRODUTO (original)     |    204 |
+| RECONSTITUIDO (JOIN)   |    204 |
++------------------------+--------+
++----+----------------------------+---------------+----------+--------+
+| id | descricao                  | categoria     | preco    | activo |
++----+----------------------------+---------------+----------+--------+
+|  1 | Bolacha Maria 1kg Ref.001  | Alimentação   |  3072.07 |      1 |
+|  2 | Esfregão Família Ref.002   | Higiene       |   734.62 |      1 |
+|  3 | Auriculares Lite Ref.003   | Electrónica   | 27551.47 |      1 |
+|  4 | Camisa Social XL Ref.004   | Vestuário     | 34022.05 |      1 |
+|  5 | Pá de Bico Médio Ref.005   | Ferragens     | 12195.76 |      1 |
++----+----------------------------+---------------+----------+--------+

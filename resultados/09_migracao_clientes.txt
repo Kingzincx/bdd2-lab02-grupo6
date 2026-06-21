@@ -1,0 +1,37 @@
+### Parte 2 — Problema 3, Cenário B — migracao_clientes.py  (2026-06-21 21:26:01)
+### (MYSQL_PORT=13306 por causa do override local; MongoDB em 27017)
+
+===================================================================
+ PARTE 2 — Problema 3, Cenário B — CLIENTE+VENDA -> MongoDB
+===================================================================
+
+[migração] 5000 clientes migrados, 30000 vendas embutidas, em 917.87 ms.
+
+[amostra de documento (2 vendas)]
+   {'id': 1, 'nome': 'Manuel Pacheco', 'nif': '000000001LA001', 'provincia_id': 1, 'telefone': '+244991800207', 'activo': 1, 'vendas': [{'id': 2326, 'loja_id': 6, 'data_venda': '2024-08-29 23:34:20', 'total': 153955.27}, {'id': 7605, 'loja_id': 6, 'data_venda': '2024-05-24 06:49:16', 'total': 1122808.19}]}
+
+-------------------------------------------------------------------
+ TOP 10 CLIENTES POR Nº DE COMPRAS
+-------------------------------------------------------------------
+ #     id  n_vendas  MongoDB nome              MySQL nome              
+ 1   4362        17  Natália Fernandes         Natália Fernandes       
+ 2   2536        16  Júlia Nzinga              Júlia Nzinga            
+ 3   4132        16  Fernando Eduardo          Fernando Eduardo        
+ 4   2783        15  Pedro Gourgel             Pedro Gourgel           
+ 5   3852        15  Ana Quiluange             Ana Quiluange           
+ 6   4632        15  Natália Capitango         Natália Capitango       
+ 7    972        14  Nelson Gourgel            Nelson Gourgel          
+ 8   1135        14  Helena Nzinga             Helena Nzinga           
+ 9   1443        14  Mateus Fernandes          Mateus Fernandes        
+10   2109        14  Fernando Chivukuvuku      Fernando Chivukuvuku    
+
+  Resultados idênticos (MongoDB == MySQL)? SIM
+  Cliente com mais compras: id=4362 (Natália Fernandes) com 17 compras
+
+-------------------------------------------------------------------
+ TEMPOS DA CONSULTA ANALÍTICA (ms) — melhor de 5 execuções
+-------------------------------------------------------------------
+  MongoDB (agregação $size): melhor=23.26 ms  | corridas=[28.5, 24.12, 23.26, 24.66, 24.23]
+  MySQL   (JOIN+GROUP BY)  : melhor=41.5 ms  | corridas=[41.5, 48.96, 51.54, 90.2, 85.15]
+  -> Mais rápido: MongoDB (~1.8x)
+  (migração inicial: 917.87 ms para 5000 documentos)
